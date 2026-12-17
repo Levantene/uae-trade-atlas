@@ -1,0 +1,170 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/public-sans";
+@import "flag-icons/css/flag-icons.min.css";
+
+/* UAE dirham sign only (U+20C3), which most system fonts still lack.
+   From the MIT-licensed "dirham" package by Pooya Golchian, github.com/pooyagolchian/dirham */
+@font-face {
+  font-family: 'Dirham Sign';
+  src: url('./assets/fonts/dirham-sans.woff2') format('woff2');
+  font-display: block;
+  unicode-range: U+20C3;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Public Sans Variable', 'Dirham Sign', system-ui, sans-serif;
+    --color-good: var(--good);
+    --color-bad: var(--bad);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --background: #f6f7f9;
+    --foreground: #16202c;
+    --card: #ffffff;
+    --card-foreground: #16202c;
+    --popover: #ffffff;
+    --popover-foreground: #16202c;
+    --primary: #16202c;
+    --primary-foreground: #ffffff;
+    --secondary: #eceff3;
+    --secondary-foreground: #16202c;
+    --muted: #eceff3;
+    --muted-foreground: #5a6675;
+    --accent: #eceff3;
+    --accent-foreground: #16202c;
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: #dfe3e9;
+    --input: #d3d9e1;
+    --ring: #7f8da0;
+    --radius: 0.625rem;
+    --flow-total: #6a4ce2;
+    --flow-imp: #257de0;
+    --flow-exp: #f47230;
+    --flow-reexp: #00b894;
+    --compare: #f2a600;
+    --good: #006c10;
+    --bad: #c22f30;
+    --bar-good: #0a9a20;
+    --bar-bad: #dc3c3d;
+    --grid: #e6e9ee;
+    --axis: #c0c7d0;
+}
+
+.dark {
+    --background: #0e1217;
+    --foreground: #e9edf2;
+    --card: #171c23;
+    --card-foreground: #e9edf2;
+    --popover: #171c23;
+    --popover-foreground: #e9edf2;
+    --primary: #e9edf2;
+    --primary-foreground: #171c23;
+    --secondary: #252c35;
+    --secondary-foreground: #e9edf2;
+    --muted: #252c35;
+    --muted-foreground: #9aa6b5;
+    --accent: #252c35;
+    --accent-foreground: #e9edf2;
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: #2a323c;
+    --input: #37414d;
+    --ring: #6b7889;
+    --flow-total: #9887ef;
+    --flow-imp: #338ced;
+    --flow-exp: #e76624;
+    --flow-reexp: #00a888;
+    --compare: #d28e05;
+    --good: #53c556;
+    --bad: #f07f7f;
+    --bar-good: #0aac23;
+    --bar-bad: #dc3c3d;
+    --grid: #272e37;
+    --axis: #414b57;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    }
+}
+@layer base {
+  :root { color-scheme: light; }
+  .dark { color-scheme: dark; }
+  button:not(:disabled), [role="option"] { cursor: pointer; }
+  .recharts-text { font-size: 12px; fill: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+  .recharts-wrapper *:focus { outline: none; }
+  .recharts-wrapper button:focus-visible { outline: 2px solid var(--ring); }
+}
+@keyframes loading-bar {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(250%); }
+}
+/* Entrance motion, see components/reveal.tsx. Only opacity and transform, which are cheap to animate. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+@keyframes grow-up {
+  from { transform: scaleY(0); }
+}
+@keyframes grow-right {
+  from { transform: scaleX(0); }
+}
+.page-in { animation: fade-in 0.35s ease-out; }
+@media screen {
+  [data-reveal="waiting"]:not([data-reveal-items]),
+  [data-reveal="waiting"] .reveal-item { opacity: 0; }
+}
+[data-reveal="in"]:not([data-reveal-items]) { animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+[data-reveal="in"] .reveal-item {
+  animation: rise-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 1ms);
+}
+[data-reveal="in"] .recharts-bar-rectangle path {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: grow-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+[data-reveal="in"] .bars-horizontal .recharts-bar-rectangle path { transform-origin: left; animation-name: grow-right; }
+[data-reveal="in"] .recharts-area, [data-reveal="in"] .recharts-label-list { animation: fade-in 0.5s ease-out 0.25s backwards; }
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-delay: 0s !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UAE Trade Atlas</title>
+    <meta name="description" content="Explore UAE non-oil foreign trade since 2017 by partner country and commodity: imports, exports and re-exports." />
+    <link rel="preload" as="fetch" type="application/json" crossorigin="anonymous" href="/src/data/core.json" />
+    <script>
+      // Applied before first paint so dark-mode visitors see no flash.
+      try { if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark') } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>UAE Trade Atlas needs JavaScript to draw its charts.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
